@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  getAllPosts,
+  getPostBySlug,
+  urlFor,
+  CATEGORY_LABELS,
+  formatDateVi,
+  renderPortableText,
+} from '../../lib/sanity';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const post = await getPostBySlug(slug!);
+
+if (!post) {
+  return Astro.redirect('/blog');
+}
+
+const heroImageUrl = post.mainImage
+  ? urlFor(post.mainImage)?.width(1200).height(675).auto('format').url()
+  : null;
+const bodyHtml = renderPortableText(post.body);
+---
+
+<BaseLayout
+  title={`${post.title} — MK Media Agency`}
+  description={post.excerpt}
+  isSubpage={true}
+>
+  <main id="mainContent">
+    <section class="subpage-hero">
+      <div class="container article-container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="/">Trang chủ</a>
+          <span>/</span>
+          <a href="/blog">Blog</a>
+          <span>/</span>
+          <span>{CATEGORY_LABELS[post.category] || 'Bài viết'}</span>
+        </nav>
+
+        <div class="blog-meta" style="color: rgba(226, 232, 240, 0.85); margin-bottom: 16px;">
+          <span class="section-eyebrow" style="margin-bottom: 0;">
+            {CATEGORY_LABELS[post.category] || 'Công nghệ'}
+          </span>
+          <time datetime={post.publishedAt}>{formatDateVi(post.publishedAt)}</time>
+          <span>•</span>
+          <span>{post.readTime} phút đọc</span>
+        </div>
+
+        <h1 class="section-title">{post.title}</h1>
+        <p class="section-subtitle">{post.excerpt}</p>
+      </div>
+    </section>
+
+    <section class="section section-canvas">
+      <div class="container article-container">
+        {heroImageUrl && (
+          <div class="article-hero-image">
+            <img src={heroImageUrl} alt={post.mainImage?.alt || post.title} />
+          </div>
+        )}
+
+        <article class="article-prose" set:html={bodyHtml} />
+
+        <div style="margin-top: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+          <a href="/blog" class="btn btn-secondary">← Quay lại danh sách Blog</a>
+          <button type="button" class="btn btn-primary" data-open-booking="consult">
+            Tư vấn giải pháp Website
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,511 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  isSubpage?: boolean;
+}
+
+const {
+  title = 'MK Media Agency — Thiết kế Website chuẩn UX & Tăng chuyển đổi',
+  description = 'MK Media Agency chuyên thiết kế và lập trình website tốc độ cao, chuẩn SEO kỹ thuật, tối ưu trải nghiệm người dùng cho doanh nghiệp và thương hiệu.',
+  isSubpage = false,
+} = Astro.props;
+
+const homePrefix = isSubpage ? '/' : '';
+---
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="topSentinel" class="scroll-sentinel" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header id="mainNavbar" class="navbar" role="banner">
+    <div class="container navbar-inner">
+      <a href="/" class="brand-lockup" aria-label="MK Media Agency Home">
+        <svg class="brand-mark" viewBox="0 0 120 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M6 10H22L44 46L78 10H98L46 65L22 39V94H6V10Z" fill="currentColor" />
+          <path d="M56 72L102 22H118L82 61L116 94H94L68 69L56 82V94H40V72H56Z" fill="currentColor" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-name">MK Media</span>
+          <span class="brand-sub">Agency</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li class="nav-item" id="servicesDropdownItem">
+            <button type="button" class="nav-link" aria-expanded="false" aria-controls="servicesMenu" id="servicesDropdownBtn">
+              <span data-i18n="nav.services">Dịch vụ</span>
+              <svg class="nav-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <div class="nav-dropdown" id="servicesMenu" role="menu">
+              <a href={`${homePrefix}#services`} class="dropdown-item" role="menuitem">
+                <span class="dropdown-title" data-i18n="nav.srv1Title">Website Doanh nghiệp / Giới thiệu</span>
+                <span class="dropdown-desc" data-i18n="nav.srv1Desc">Khẳng định uy tín thương hiệu, chuẩn SEO</span>
+              </a>
+              <a href={`${homePrefix}#services`} class="dropdown-item" role="menuitem">
+                <span class="dropdown-title" data-i18n="nav.srv2Title">Website Bán hàng (E-commerce)</span>
+                <span class="dropdown-desc" data-i18n="nav.srv2Desc">Tối ưu giỏ hàng, thanh toán &amp; vận chuyển</span>
+              </a>
+              <a href={`${homePrefix}#services`} class="dropdown-item" role="menuitem">
+                <span class="dropdown-title" data-i18n="nav.srv3Title">Landing Page Chuyển đổi cao</span>
+                <span class="dropdown-desc" data-i18n="nav.srv3Desc">Tốc độ tải tức thì cho chiến dịch quảng cáo</span>
+              </a>
+              <a href={`${homePrefix}#services`} class="dropdown-item" role="menuitem">
+                <span class="dropdown-title" data-i18n="nav.srv4Title">Thiết kế UI/UX &amp; Redesign Web cũ</span>
+                <span class="dropdown-desc" data-i18n="nav.srv4Desc">Nâng cấp diện mạo và sửa lỗi trải nghiệm</span>
+              </a>
+              <a href={`${homePrefix}#maintenanceBanner`} class="dropdown-item" role="menuitem">
+                <span class="dropdown-title" data-i18n="nav.srv5Title">Bảo trì &amp; Tối ưu tốc độ Website</span>
+                <span class="dropdown-desc" data-i18n="nav.srv5Desc">Giám sát 24/7, bảo mật &amp; nâng điểm PageSpeed</span>
+              </a>
+            </div>
+          </li>
+          <li class="nav-item"><a href={`${homePrefix}#projects`} class="nav-link" data-i18n="nav.projects">Dự án</a></li>
+          <li class="nav-item"><a href={`${homePrefix}#pricing`} class="nav-link" data-i18n="nav.pricing">Bảng giá</a></li>
+          <li class="nav-item"><a href={`${homePrefix}#process`} class="nav-link" data-i18n="nav.process">Quy trình</a></li>
+          <li class="nav-item"><a href="/blog" class="nav-link" data-i18n="nav.blog">Blog</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn is-active" data-lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-sm nav-cta-desktop" data-open-booking="quote" data-i18n="nav.cta">
+          Nhận báo giá
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="openMobileNavBtn" aria-label="Mở menu điều hướng" aria-controls="mobileNavDrawer" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <aside id="mobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true">
+    <div class="mobile-nav-header">
+      <span class="brand-name">MK Media Agency</span>
+      <button type="button" class="drawer-close" id="closeMobileNavBtn" aria-label="Đóng menu">✕</button>
+    </div>
+    <div class="mobile-nav-body">
+      <a href={`${homePrefix}#services`} class="mobile-nav-link" data-close-mobile data-i18n="nav.services">Dịch vụ</a>
+      <a href={`${homePrefix}#projects`} class="mobile-nav-link" data-close-mobile data-i18n="nav.projects">Dự án</a>
+      <a href={`${homePrefix}#pricing`} class="mobile-nav-link" data-close-mobile data-i18n="nav.pricing">Bảng giá</a>
+      <a href={`${homePrefix}#process`} class="mobile-nav-link" data-close-mobile data-i18n="nav.process">Quy trình</a>
+      <a href="/blog" class="mobile-nav-link" data-close-mobile data-i18n="nav.blog">Blog</a>
+    </div>
+    <div class="mobile-nav-footer">
+      <a href="tel:0901234567" class="btn btn-secondary" data-i18n="mobile.call">Gọi trực tiếp</a>
+      <button type="button" class="btn btn-primary" data-close-mobile data-open-booking="quote" data-i18n="nav.cta">Nhận báo giá</button>
+    </div>
+  </aside>
+
+  <slot />
+
+  <!-- FOOTER -->
+  <footer class="section section-dark" role="contentinfo">
+    <div class="container">
+      <div class="final-cta-box">
+        <h2 class="final-cta-title" data-i18n="footer.ctaTitle">Sẵn sàng nâng tầm hiện diện số cho doanh nghiệp của bạn?</h2>
+        <p class="final-cta-sub" data-i18n="footer.ctaSub">
+          Để lại số điện thoại — chuyên gia của MK Media Agency sẽ gọi lại tư vấn giải pháp và gửi báo giá chi tiết trong 15 phút.
+        </p>
+
+        <form id="footerLeadForm" class="inline-lead-form" novalidate>
+          <label for="footerServiceSelect" class="sr-only">Chọn nhu cầu website</label>
+          <select id="footerServiceSelect" class="form-control">
+            <option value="Website Doanh nghiệp" data-i18n="footer.opt1">Website Doanh nghiệp</option>
+            <option value="Website Bán hàng (E-commerce)" data-i18n="footer.opt2">Website Bán hàng (E-commerce)</option>
+            <option value="Landing Page Chuyển đổi" data-i18n="footer.opt3">Landing Page Chuyển đổi</option>
+            <option value="Redesign & Tối ưu tốc độ" data-i18n="footer.opt4">Redesign &amp; Tối ưu tốc độ</option>
+          </select>
+
+          <label for="footerPhoneInput" class="sr-only">Số điện thoại của bạn</label>
+          <input type="tel" id="footerPhoneInput" class="form-control" placeholder="Nhập số điện thoại (VD: 0901 234 567)" data-i18n-placeholder="footer.phonePlaceholder" required />
+
+          <button type="submit" id="footerSubmitBtn" class="btn btn-primary btn-lg" data-i18n="footer.submitBtn">
+            Nhận tư vấn trong 15 phút
+          </button>
+        </form>
+
+        <div id="footerFormFeedback" class="form-feedback" aria-live="polite"></div>
+
+        <a href={`${homePrefix}#pricing`} class="final-estimator-link" data-i18n="footer.estLink">
+          Hoặc tự tính nhanh chi phí dự án với Công cụ ước tính tự động →
+        </a>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-full">
+            <svg width="168" height="92" viewBox="0 0 240 132" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MK Media Agency - Crafting Digital Experience">
+              <path d="M58 10H74L96 46L130 10H150L98 65L74 39V94H58V10Z" fill="currentColor" />
+              <path d="M108 72L154 22H170L134 61L168 94H146L120 69L108 82V94H92V72H108Z" fill="currentColor" />
+              <text x="120" y="118" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11.5" letter-spacing="1.8" text-anchor="middle">CRAFTING DIGITAL EXPERIENCE</text>
+            </svg>
+          </div>
+          <p class="footer-brand-desc" data-i18n="footer.brandDesc">
+            MK Media Agency — Đơn vị thiết kế UI/UX và phát triển nền tảng Website hiệu năng cao, chuẩn SEO và tối ưu chuyển đổi cho doanh nghiệp.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footer.colServices">Dịch vụ</h3>
+          <ul class="footer-links">
+            <li><a href={`${homePrefix}#services`} data-i18n="nav.srv1Title">Website Doanh nghiệp / Giới thiệu</a></li>
+            <li><a href={`${homePrefix}#services`} data-i18n="nav.srv2Title">Website Bán hàng (E-commerce)</a></li>
+            <li><a href={`${homePrefix}#services`} data-i18n="nav.srv3Title">Landing Page Chuyển đổi cao</a></li>
+            <li><a href={`${homePrefix}#services`} data-i18n="nav.srv4Title">Thiết kế UI/UX &amp; Redesign Web cũ</a></li>
+            <li><a href={`${homePrefix}#maintenanceBanner`} data-i18n="nav.srv5Title">Bảo trì &amp; Tối ưu tốc độ Website</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footer.colExplore">Khám phá</h3>
+          <ul class="footer-links">
+            <li><a href={`${homePrefix}#projects`} data-i18n="nav.projects">Dự án thực tế (Case Studies)</a></li>
+            <li><a href={`${homePrefix}#pricing`} data-i18n="nav.pricing">Bảng giá &amp; Cost Estimator</a></li>
+            <li><a href={`${homePrefix}#process`} data-i18n="nav.process">Quy trình làm việc 5 bước</a></li>
+            <li><a href="/blog" data-i18n="nav.blog">Blog công nghệ &amp; Hoạt động</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading" data-i18n="footer.colContact">Liên hệ &amp; Pháp lý</h3>
+          <ul class="footer-links">
+            <li>Hotline / Zalo: <a href="tel:0901234567"><strong>0901 234 567</strong></a></li>
+            <li>Email: <a href="mailto:hello@mkmedia.agency">hello@mkmedia.agency</a></li>
+            <li data-i18n="footer.address">TP. Hồ Chí Minh, Việt Nam</li>
+            <li><a href={`${homePrefix}#insights`} data-i18n="footer.policy">Chính sách bảo hành &amp; Bảo mật</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MK Media Agency. All rights reserved.</span>
+        <span>Built with 3-Tier Design Tokens • WCAG AA Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GLOBAL BACKDROP & BOOKING DRAWER -->
+  <div id="globalBackdrop" class="backdrop" aria-hidden="true"></div>
+
+  <aside id="bookingDrawer" class="booking-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 id="drawerTitle" style="font-size: 1.125rem; font-weight: 800;" data-i18n="drawer.title">Nhận báo giá &amp; Tư vấn nhanh</h2>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Đóng khung tư vấn">✕</button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" class="drawer-tab is-active" data-drawer-tab="callback" data-i18n="drawer.tabCallback">Gọi lại trong 15p</button>
+      <button type="button" class="drawer-tab" data-drawer-tab="calendly" data-i18n="drawer.tabCalendly">Đặt lịch họp Online</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="drawerTabCallback">
+        <div id="estimatorPrefillBox" class="prefill-box"></div>
+
+        <form id="drawerBookingForm" novalidate>
+          <div class="form-group">
+            <label for="drawerPhoneInput" class="form-label" data-i18n="drawer.phoneLabel">Số điện thoại của bạn *</label>
+            <input type="tel" id="drawerPhoneInput" class="form-control" placeholder="VD: 0901 234 567" required />
+            <div id="drawerPhoneError" class="field-error-text" data-i18n="drawer.phoneError">Vui lòng nhập số điện thoại Việt Nam hợp lệ (10 chữ số).</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="drawer.slotLabel">Khung giờ tiện nghe máy</label>
+            <div class="slot-pills" id="slotPillsGroup">
+              <button type="button" class="slot-pill is-selected" data-slot="Ngay bây giờ (trong 15 phút)" data-i18n="drawer.slot1">Ngay bây giờ (trong 15 phút)</button>
+              <button type="button" class="slot-pill" data-slot="Sáng mai (09:00 – 11:30)" data-i18n="drawer.slot2">Sáng mai (09:00 – 11:30)</button>
+              <button type="button" class="slot-pill" data-slot="Chiều mai (14:00 – 17:30)" data-i18n="drawer.slot3">Chiều mai (14:00 – 17:30)</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="drawerNoteInput" class="form-label" data-i18n="drawer.noteLabel">Ghi chú thêm (Tùy chọn)</label>
+            <input type="text" id="drawerNoteInput" class="form-control" placeholder="VD: Cần làm web bán hàng giống Raaw Coffee..." data-i18n-placeholder="drawer.notePlaceholder" />
+          </div>
+
+          <button type="submit" id="drawerSubmitBtn" class="btn btn-primary btn-lg btn-full" data-i18n="drawer.submitBtn">
+            Xác nhận đặt lịch gọi
+          </button>
+        </form>
+
+        <div id="drawerSuccessBox" class="success-state-box" aria-live="polite">
+          <div class="success-icon-circle">✓</div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 8px;" data-i18n="drawer.successTitle">Đã tiếp nhận yêu cầu!</h3>
+          <p style="font-size: 0.9375rem; color: var(--text-secondary); margin-bottom: 24px;" data-i18n="drawer.successDesc">
+            Chuyên gia của MK Media Agency sẽ liên hệ qua số điện thoại của bạn theo đúng khung giờ đã chọn.
+          </p>
+          <button type="button" class="btn btn-secondary" id="resetDrawerBtn" data-i18n="drawer.doneBtn">Hoàn tất</button>
+        </div>
+      </div>
+
+      <div id="drawerTabCalendly" style="display: none;">
+        <div class="calendly-lazy-box">
+          <h3 style="font-size: 1.0625rem; margin-bottom: 8px;" data-i18n="drawer.calTitle">Họp tư vấn 1-1 qua Google Meet / Zoom</h3>
+          <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 16px;" data-i18n="drawer.calDesc">
+            Chọn khung giờ trống trực tiếp trên lịch làm việc của Lead UI/UX &amp; Frontend Architect.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+            <button type="button" class="btn btn-secondary btn-full" data-quick-cal="Thứ 3 • 10:00 AM (Google Meet)">Thứ 3 • 10:00 AM (Google Meet)</button>
+            <button type="button" class="btn btn-secondary btn-full" data-quick-cal="Thứ 4 • 02:30 PM (Google Meet)">Thứ 4 • 02:30 PM (Google Meet)</button>
+            <button type="button" class="btn btn-secondary btn-full" data-quick-cal="Thứ 5 • 04:00 PM (Google Meet)">Thứ 5 • 04:00 PM (Google Meet)</button>
+          </div>
+          <p id="calSelectedNotice" style="font-size: 0.8125rem; color: var(--status-success); font-weight: 600;"></p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Navbar Scroll & Auto-Hide */
+      const navbar = document.getElementById("mainNavbar");
+      const sentinel = document.getElementById("topSentinel");
+      const mobileDrawer = document.getElementById("mobileNavDrawer");
+      const dropdownItem = document.getElementById("servicesDropdownItem");
+      const dropdownBtn = document.getElementById("servicesDropdownBtn");
+
+      if ("IntersectionObserver" in window && sentinel && navbar) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              navbar.classList.toggle("is-scrolled", !entry.isIntersecting);
+            });
+          },
+          { threshold: 0 }
+        );
+        observer.observe(sentinel);
+      }
+
+      if (navbar) {
+        let lastScrollY = window.scrollY;
+        let navScrollTicking = false;
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (navScrollTicking) return;
+            navScrollTicking = true;
+
+            window.requestAnimationFrame(() => {
+              const currentScrollY = Math.max(0, window.scrollY);
+              const delta = currentScrollY - lastScrollY;
+              const isMobileMenuOpen = mobileDrawer && mobileDrawer.classList.contains("is-open");
+
+              if (currentScrollY <= 80 || isMobileMenuOpen) {
+                navbar.classList.remove("is-hidden");
+                lastScrollY = currentScrollY;
+              } else if (delta > 6) {
+                navbar.classList.add("is-hidden");
+                if (dropdownItem) {
+                  dropdownItem.classList.remove("is-open");
+                  if (dropdownBtn) dropdownBtn.setAttribute("aria-expanded", "false");
+                }
+                lastScrollY = currentScrollY;
+              } else if (delta < -6) {
+                navbar.classList.remove("is-hidden");
+                lastScrollY = currentScrollY;
+              }
+              navScrollTicking = false;
+            });
+          },
+          { passive: true }
+        );
+      }
+
+      /* Services Dropdown */
+      if (dropdownBtn && dropdownItem) {
+        dropdownBtn.addEventListener("click", () => {
+          const isOpen = dropdownItem.classList.toggle("is-open");
+          dropdownBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+        document.addEventListener("click", (e) => {
+          if (!dropdownItem.contains(e.target as Node)) {
+            dropdownItem.classList.remove("is-open");
+            dropdownBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      /* Mobile Navigation */
+      const openMobileBtn = document.getElementById("openMobileNavBtn");
+      const closeMobileBtn = document.getElementById("closeMobileNavBtn");
+      function toggleMobileNav(open: boolean) {
+        mobileDrawer?.classList.toggle("is-open", open);
+        mobileDrawer?.setAttribute("aria-hidden", String(!open));
+        openMobileBtn?.setAttribute("aria-expanded", String(open));
+      }
+      openMobileBtn?.addEventListener("click", () => toggleMobileNav(true));
+      closeMobileBtn?.addEventListener("click", () => toggleMobileNav(false));
+      document.querySelectorAll("[data-close-mobile]").forEach((el) => {
+        el.addEventListener("click", () => toggleMobileNav(false));
+      });
+
+      /* Quick Booking Drawer & Global Overlay Controls */
+      const backdrop = document.getElementById("globalBackdrop");
+      const bookingDrawer = document.getElementById("bookingDrawer");
+      const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+      const prefillBox = document.getElementById("estimatorPrefillBox");
+      const drawerPhoneInput = document.getElementById("drawerPhoneInput") as HTMLInputElement | null;
+      const drawerPhoneError = document.getElementById("drawerPhoneError");
+      const drawerBookingForm = document.getElementById("drawerBookingForm") as HTMLFormElement | null;
+      const drawerSuccessBox = document.getElementById("drawerSuccessBox");
+
+      function isValidVNPhone(phone: string) {
+        const cleaned = phone.replace(/[\s.-]/g, "");
+        return /^(0|\+84)(3|5|7|8|9)[0-9]{8}$/.test(cleaned);
+      }
+
+      (window as any).openBookingDrawer = function (prefillSummary = "") {
+        if (drawerBookingForm) drawerBookingForm.style.display = "block";
+        drawerSuccessBox?.classList.remove("is-visible");
+        drawerPhoneInput?.classList.remove("is-error");
+        drawerPhoneError?.classList.remove("is-visible");
+
+        if (prefillSummary && prefillBox) {
+          prefillBox.textContent = prefillSummary;
+          prefillBox.classList.add("is-visible");
+        } else {
+          prefillBox?.classList.remove("is-visible");
+        }
+
+        backdrop?.classList.add("is-open");
+        bookingDrawer?.classList.add("is-open");
+        bookingDrawer?.setAttribute("aria-hidden", "false");
+        setTimeout(() => drawerPhoneInput?.focus(), 120);
+      };
+
+      (window as any).closeAllOverlays = function () {
+        backdrop?.classList.remove("is-open");
+        bookingDrawer?.classList.remove("is-open");
+        bookingDrawer?.setAttribute("aria-hidden", "true");
+        const caseModal = document.getElementById("caseStudyModal");
+        caseModal?.classList.remove("is-open");
+        caseModal?.setAttribute("aria-hidden", "true");
+      };
+
+      document.querySelectorAll("[data-open-booking]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const preset = (btn as HTMLElement).dataset.servicePreset;
+          (window as any).openBookingDrawer(preset ? `Gói quan tâm: ${preset}` : "");
+        });
+      });
+
+      closeDrawerBtn?.addEventListener("click", () => (window as any).closeAllOverlays());
+      backdrop?.addEventListener("click", () => (window as any).closeAllOverlays());
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") (window as any).closeAllOverlays();
+      });
+
+      document.querySelectorAll("[data-drawer-tab]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll("[data-drawer-tab]").forEach((t) => t.classList.remove("is-active"));
+          tab.classList.add("is-active");
+          const target = (tab as HTMLElement).dataset.drawerTab;
+          const cbTab = document.getElementById("drawerTabCallback");
+          const calTab = document.getElementById("drawerTabCalendly");
+          if (cbTab) cbTab.style.display = target === "callback" ? "block" : "none";
+          if (calTab) calTab.style.display = target === "calendly" ? "block" : "none";
+        });
+      });
+
+      document.querySelectorAll("[data-slot]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll("[data-slot]").forEach((p) => p.classList.remove("is-selected"));
+          pill.classList.add("is-selected");
+        });
+      });
+
+      drawerBookingForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!drawerPhoneInput || !isValidVNPhone(drawerPhoneInput.value)) {
+          drawerPhoneInput?.classList.add("is-error");
+          drawerPhoneError?.classList.add("is-visible");
+          drawerPhoneInput?.focus();
+          return;
+        }
+        drawerPhoneInput.classList.remove("is-error");
+        drawerPhoneError?.classList.remove("is-visible");
+
+        const submitBtn = document.getElementById("drawerSubmitBtn") as HTMLButtonElement | null;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span class="spinner"></span>';
+        }
+
+        setTimeout(() => {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Xác nhận đặt lịch gọi";
+          }
+          if (drawerBookingForm) drawerBookingForm.style.display = "none";
+          drawerSuccessBox?.classList.add("is-visible");
+        }, 500);
+      });
+
+      document.getElementById("resetDrawerBtn")?.addEventListener("click", () => (window as any).closeAllOverlays());
+
+      document.querySelectorAll("[data-quick-cal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const notice = document.getElementById("calSelectedNotice");
+          if (notice) {
+            notice.textContent = `✓ Đã giữ lịch ${(btn as HTMLElement).dataset.quickCal}. Chuyển sang tab "Gọi lại trong 15p" để nhập SĐT xác nhận.`;
+          }
+        });
+      });
+
+      /* Footer Inline Lead Form */
+      const footerForm = document.getElementById("footerLeadForm") as HTMLFormElement | null;
+      const footerPhoneInput = document.getElementById("footerPhoneInput") as HTMLInputElement | null;
+      const footerFeedback = document.getElementById("footerFormFeedback");
+
+      footerForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!footerPhoneInput || !isValidVNPhone(footerPhoneInput.value)) {
+          footerPhoneInput?.classList.add("is-error");
+          if (footerFeedback) {
+            footerFeedback.className = "form-feedback is-error";
+            footerFeedback.textContent = "Vui lòng nhập số điện thoại Việt Nam hợp lệ (10 chữ số).";
+          }
+          footerPhoneInput?.focus();
+          return;
+        }
+        footerPhoneInput.classList.remove("is-error");
+        if (footerFeedback) {
+          footerFeedback.className = "form-feedback is-success";
+          footerFeedback.textContent = "✓ Đã nhận số điện thoại! Chuyên gia MK Media Agency sẽ gọi lại trong 15 phút.";
+        }
+        footerForm.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

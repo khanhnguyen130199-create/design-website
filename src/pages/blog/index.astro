@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllPosts, urlFor, CATEGORY_LABELS, formatDateVi } from '../../lib/sanity';
+
+const posts = await getAllPosts();
+---
+
+<BaseLayout
+  title="Blog Công nghệ & Hoạt động — MK Media Agency"
+  description="Góc chia sẻ kiến thức thiết kế UI/UX, tối ưu hiệu năng Core Web Vitals, SEO kỹ thuật và hoạt động của đội ngũ MK Media Agency."
+  isSubpage={true}
+>
+  <main id="mainContent">
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="/">Trang chủ</a>
+          <span>/</span>
+          <span>Blog</span>
+        </nav>
+        <h1 class="section-title">Blog công nghệ &amp; Hoạt động</h1>
+        <p class="section-subtitle" style="max-width: 660px;">
+          Tổng hợp bài viết chuyên sâu về UI/UX, tối ưu tốc độ website, SEO kỹ thuật và câu chuyện phát triển sản phẩm tại MK Media Agency.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-canvas">
+      <div class="container">
+        <div class="blog-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Lọc bài viết theo danh mục">
+            <button type="button" class="filter-tab is-active" data-blog-filter="all">Tất cả ({posts.length})</button>
+            <button type="button" class="filter-tab" data-blog-filter="tech">Công nghệ</button>
+            <button type="button" class="filter-tab" data-blog-filter="guide">Chuyên môn</button>
+            <button type="button" class="filter-tab" data-blog-filter="company">MK Life</button>
+          </div>
+
+          <div class="blog-search-box">
+            <label for="blogSearchInput" class="sr-only">Tìm kiếm bài viết</label>
+            <input
+              type="search"
+              id="blogSearchInput"
+              class="blog-search-input"
+              placeholder="Tìm theo từ khóa (VD: SEO, Core Web Vitals...)"
+              autocomplete="off"
+            />
+            <button type="button" id="blogSearchClear" class="blog-search-clear" aria-label="Xóa từ khóa">✕</button>
+          </div>
+        </div>
+
+        <div class="blog-grid" id="blogArchiveGrid">
+          {posts.map((post) => {
+            const coverUrl = post.mainImage ? urlFor(post.mainImage)?.width(720).height(440).auto('format').url() : null;
+            const catLabel = CATEGORY_LABELS[post.category] || 'Công nghệ';
+            const searchText = `${post.title} ${post.excerpt} ${catLabel}`.toLowerCase();
+
+            return (
+              <article
+                class="blog-card"
+                data-blog-category={post.category}
+                data-search-text={searchText}
+              >
+                <a href={`/blog/${post.slug}`} class="blog-image-link" aria-label={post.title}>
+                  {coverUrl ? (
+                    <div class="blog-cover">
+                      <img src={coverUrl} alt={post.mainImage?.alt || post.title} class="blog-cover-img" loading="lazy" />
+                      <span class="blog-category">{catLabel}</span>
+                    </div>
+                  ) : post.category === 'guide' ? (
+                    <div class="blog-cover blog-cover-performance">
+                      <div class="performance-score" aria-hidden="true"><strong>98</strong><span>PageSpeed</span></div>
+                      <div class="performance-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                      <span class="blog-category">{catLabel}</span>
+                    </div>
+                  ) : post.category === 'company' ? (
+                    <div class="blog-cover blog-cover-team">
+                      <div class="team-orbit team-orbit-one" aria-hidden="true"></div>
+                      <div class="team-orbit team-orbit-two" aria-hidden="true"></div>
+                      <div class="team-mark" aria-hidden="true">MK</div>
+                      <span class="blog-category">{catLabel}</span>
+                    </div>
+                  ) : (
+                    <div class="blog-cover blog-cover-tech">
+                      <div class="tech-dashboard" aria-hidden="true">
+                        <div class="tech-dashboard-bar"><span></span><span></span><span></span></div>
+                        <div class="tech-dashboard-body">
+                          <div class="tech-orb"></div>
+                          <div class="tech-lines"><i></i><i></i><i></i></div>
+                        </div>
+                      </div>
+                      <span class="blog-category">{catLabel}</span>
+                    </div>
+                  )}
+                </a>
+                <div class="blog-card-body">
+                  <div class="blog-meta">
+                    <time datetime={post.publishedAt}>{formatDateVi(post.publishedAt)}</time>
+                    <span>•</span>
+                    <span>{post.readTime} phút đọc</span>
+                  </div>
+                  <h3><a href={`/blog/${post.slug}`}>{post.title}</a></h3>
+                  <p>{post.excerpt}</p>
+                  <a href={`/blog/${post.slug}`} class="blog-link">
+                    Đọc chi tiết <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div id="blogEmptyState" class="blog-empty-state" style="display: none;">
+          Không tìm thấy bài viết nào khớp với từ khóa hoặc danh mục hiện tại.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('[data-blog-filter]');
+      const cards = Array.from(document.querySelectorAll('[data-blog-category]')) as HTMLElement[];
+      const searchInput = document.getElementById('blogSearchInput') as HTMLInputElement | null;
+      const clearBtn = document.getElementById('blogSearchClear') as HTMLButtonElement | null;
+      const emptyState = document.getElementById('blogEmptyState') as HTMLElement | null;
+
+      let activeCategory = 'all';
+
+      function normalizeText(str: string): string {
+        return str
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .trim();
+      }
+
+      function applyFilters() {
+        const rawQuery = searchInput?.value || '';
+        const query = normalizeText(rawQuery);
+        clearBtn?.classList.toggle('is-visible', rawQuery.length > 0);
+
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const categoryMatch = activeCategory === 'all' || card.dataset.blogCategory === activeCategory;
+          const haystack = normalizeText(card.dataset.searchText || '');
+          const searchMatch = !query || haystack.includes(query);
+          const show = categoryMatch && searchMatch;
+
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+
+        if (emptyState) {
+          emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.classList.remove('is-active'));
+          tab.classList.add('is-active');
+          activeCategory = (tab as HTMLElement).dataset.blogFilter || 'all';
+          applyFilters();
+        });
+      });
+
+      searchInput?.addEventListener('input', applyFilters);
+
+      clearBtn?.addEventListener('click', () => {
+        if (!searchInput) return;
+        searchInput.value = '';
+        applyFilters();
+        searchInput.focus();
+      });
+    })();
+  </script>
+</BaseLayout>
