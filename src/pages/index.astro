@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLatestPosts, urlFor, CATEGORY_LABELS, formatDateVi } from '../lib/sanity';
 
-const latestPosts = await getLatestPosts(3);
+const latestPosts = await getLatestPosts(6);
 ---
 
 <BaseLayout>
@@ -586,7 +586,11 @@ const latestPosts = await getLatestPosts(3);
           </div>
         </div>
 
-        <div class="blog-grid" id="homeBlogGrid">
+        <div class="blog-carousel">
+          <button type="button" class="blog-carousel-arrow blog-carousel-prev" id="homeBlogPrev" aria-label="Xem bài viết trước">
+            <span aria-hidden="true">←</span>
+          </button>
+          <div class="blog-grid" id="homeBlogGrid">
           {latestPosts.map((post, idx) => {
             const coverUrl = post.mainImage ? urlFor(post.mainImage)?.width(720).height(440).auto('format').url() : null;
             const catLabel = CATEGORY_LABELS[post.category] || 'Công nghệ';
@@ -647,6 +651,10 @@ const latestPosts = await getLatestPosts(3);
               </article>
             );
           })}
+          </div>
+          <button type="button" class="blog-carousel-arrow blog-carousel-next" id="homeBlogNext" aria-label="Xem bài viết tiếp theo">
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
 
         <div id="homeBlogEmptyState" class="blog-empty-state" style="display: none; margin-top: 24px;">
@@ -660,6 +668,9 @@ const latestPosts = await getLatestPosts(3);
           const clearBtn = document.getElementById('homeBlogSearchClear') as HTMLButtonElement | null;
           const cards = Array.from(document.querySelectorAll('[data-home-post-search]')) as HTMLElement[];
           const emptyEl = document.getElementById('homeBlogEmptyState') as HTMLElement | null;
+          const grid = document.getElementById('homeBlogGrid') as HTMLElement | null;
+          const prevBtn = document.getElementById('homeBlogPrev') as HTMLButtonElement | null;
+          const nextBtn = document.getElementById('homeBlogNext') as HTMLButtonElement | null;
 
           function normalize(str: string): string {
             return str
@@ -686,6 +697,19 @@ const latestPosts = await getLatestPosts(3);
             if (emptyEl) {
               emptyEl.style.display = shown === 0 ? 'block' : 'none';
             }
+            grid?.scrollTo({ left: 0, behavior: 'smooth' });
+          }
+
+          function getVisibleCard(): HTMLElement | null {
+            return cards.find((card) => card.style.display !== 'none') || null;
+          }
+
+          function scrollOneCard(direction: number) {
+            if (!grid) return;
+            const card = getVisibleCard();
+            if (!card) return;
+            const gap = parseFloat(getComputedStyle(grid).columnGap || '24') || 24;
+            grid.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: 'smooth' });
           }
 
           input?.addEventListener('input', filterHomePosts);
@@ -695,6 +719,8 @@ const latestPosts = await getLatestPosts(3);
             filterHomePosts();
             input.focus();
           });
+          prevBtn?.addEventListener('click', () => scrollOneCard(-1));
+          nextBtn?.addEventListener('click', () => scrollOneCard(1));
         })();
       </script>
     </section>

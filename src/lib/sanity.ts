@@ -130,6 +130,36 @@ const FALLBACK_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    _id: 'fallback-4',
+    title: 'Cách xây dựng hệ thống Design System cho website doanh nghiệp',
+    slug: 'xay-dung-design-system-cho-website',
+    category: 'guide',
+    readTime: 7,
+    publishedAt: '2026-11-08T09:00:00Z',
+    excerpt:
+      'Thiết lập màu sắc, kiểu chữ, component và quy tắc tương tác để website nhất quán, dễ mở rộng.',
+  },
+  {
+    _id: 'fallback-5',
+    title: 'Tối ưu trải nghiệm Mobile-First cho website thương hiệu',
+    slug: 'toi-uu-trai-nghiem-mobile-first',
+    category: 'tech',
+    readTime: 5,
+    publishedAt: '2026-11-02T09:00:00Z',
+    excerpt:
+      'Các nguyên tắc bố cục, tốc độ tương tác và điều hướng cần ưu tiên trên thiết bị di động.',
+  },
+  {
+    _id: 'fallback-6',
+    title: 'Giao lưu kỹ thuật: Team MK Media chia sẻ bài học sau dự án',
+    slug: 'team-mk-media-chia-se-bai-hoc-du-an',
+    category: 'company',
+    readTime: 4,
+    publishedAt: '2026-10-26T09:00:00Z',
+    excerpt:
+      'Nhìn lại quá trình triển khai, phối hợp liên phòng ban và các bài học rút ra sau mỗi sản phẩm.',
+  },
 ];
 
 export async function getLatestPosts(limit = 3): Promise<BlogPost[]> {
